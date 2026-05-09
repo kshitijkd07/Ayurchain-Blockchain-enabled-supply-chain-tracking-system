@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AyurChain - Blockchain Traceability for Ayurvedic Herbs</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="%23ffffff" fill-opacity="0.1"/></svg>') no-repeat bottom;
+            background-size: cover;
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            max-width: 1200px;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 5em;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero .tagline {
+            font-size: 1.5em;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .hero .description {
+            font-size: 1.2em;
+            max-width: 800px;
+            margin: 0 auto 50px;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .portal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .portal-card {
+            background: white;
+            color: #333;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .portal-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .portal-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .portal-title {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .portal-description {
+            font-size: 1em;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .portal-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+
+        .badge-consumer {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .badge-collector {
+            background: #e8f5e9;
+            color: #388e3c;
+        }
+
+        .badge-admin {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+
+        .features {
+            background: #f5f7fa;
+            padding: 80px 20px;
+        }
+
+        .features-title {
+            text-align: center;
+            font-size: 2.5em;
+            color: #2c3e50;
+            margin-bottom: 50px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .feature-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .feature-text {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .stats-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-links {
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+            
+            .hero .tagline {
+                font-size: 1.2em;
+            }
+            
+            .portal-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+            40% { transform: translateY(-20px) translateX(-50%); }
+            60% { transform: translateY(-10px) translateX(-50%); }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="hero-content">
+            <div class="logo">🌿</div>
+            <h1>AyurChain</h1>
+            <p class="tagline">Blockchain Traceability for Ayurvedic Herbs</p>
+            <p class="description">
+                A permissioned blockchain platform recording every stage of an Ayurvedic herb's journey—from geo-tagged harvest 
+                events to retail shelves. Ensuring authenticity, sustainability, and consumer trust through immutable provenance.
+            </p>
+
+            <div class="portal-grid">
+                <a href="/consumer" class="portal-card">
+                    <div class="portal-icon">🛒</div>
+                    <div class="portal-title">Consumer Portal</div>
+                    <div class="portal-description">
+                        Scan QR codes to verify product authenticity and view complete supply chain journey
+                    </div>
+                    <span class="portal-badge badge-consumer">Public Access</span>
+                </a>
+
+                <a href="/collector-app" class="portal-card">
+                    <div class="portal-icon">🌱</div>
+                    <div class="portal-title">Collector DApp</div>
+                    <div class="portal-description">
+                        Mobile-optimized app for farmers and collectors to record geo-tagged collection events
+                    </div>
+                    <span class="portal-badge badge-collector">For Collectors</span>
+                </a>
+
+                <a href="/admin" class="portal-card">
+                    <div class="portal-icon">📊</div>
+                    <div class="portal-title">Admin Dashboard</div>
+                    <div class="portal-description">
+                        Comprehensive analytics with interactive maps and real-time monitoring
+                    </div>
+                    <span class="portal-badge badge-admin">Authorized Only</span>
+                </a>
+
+                <a href="/processing" class="portal-card">
+                    <div class="portal-icon">⚙️</div>
+                    <div class="portal-title">Processing Portal</div>
+                    <div class="portal-description">
+                        Track and manage processing steps from cleaning to packaging
+                    </div>
+                    <span class="portal-badge badge-admin">Facility Staff</span>
+                </a>
+
+                <a href="/quality" class="portal-card">
+                    <div class="portal-icon">🧪</div>
+                    <div class="portal-title">Quality Portal</div>
+                    <div class="portal-description">
+                        Laboratory testing management with comprehensive quality metrics
+                    </div>
+                    <span class="portal-badge badge-admin">Lab Personnel</span>
+                </a>
+
+                <a href="/qr-manager" class="portal-card">
+                    <div class="portal-icon">📱</div>
+                    <div class="portal-title">QR Manager</div>
+                    <div class="portal-description">
+                        Generate and manage QR codes for product batches and traceability
+                    </div>
+                    <span class="portal-badge badge-admin">Operations</span>
+                </a>
+
+                <a href="/batch-manager" class="portal-card">
+                    <div class="portal-icon">📦</div>
+                    <div class="portal-title">Batch Manager</div>
+                    <div class="portal-description">
+                        Create and manage product batches with collection linking
+                    </div>
+                    <span class="portal-badge badge-admin">Manufacturing</span>
+                </a>
+
+                <a href="/diagnostic" class="portal-card">
+                    <div class="portal-icon">🔧</div>
+                    <div class="portal-title">Network Diagnostic</div>
+                    <div class="portal-description">
+                        Comprehensive system health check and troubleshooting tools
+                    </div>
+                    <span class="portal-badge badge-admin">System Admin</span>
+                </a>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator pulse">
+            ⬇️
+        </div>
+    </section>
+
+    <section class="features">
+        <h2 class="features-title">🎯 Key Features</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔗</div>
+                <div class="feature-title">Blockchain Verified</div>
+                <div class="feature-text">
+                    Every transaction recorded on Hyperledger Fabric with immutable audit trails and tamper-proof records
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📍</div>
+                <div class="feature-title">Geo-Tagged Origins</div>
+                <div class="feature-text">
+                    GPS-enabled collection tracking with precise location data, ensuring authentic provenance verification
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🧪</div>
+                <div class="feature-title">Quality Assured</div>
+                <div class="feature-text">
+                    Laboratory test results and quality certifications recorded on-chain for complete transparency
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🌱</div>
+                <div class="feature-title">Sustainability Tracking</div>
+                <div class="feature-text">
+                    Compliance with NMPB guidelines, seasonal restrictions, and conservation limits enforced by smart contracts
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <div class="feature-title">Mobile-First Design</div>
+                <div class="feature-text">
+                    Optimized for low-bandwidth rural environments with offline data capture and SMS synchronization
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <div class="feature-title">Smart Contracts</div>
+                <div class="feature-text">
+                    Automated validation of geo-fencing, seasonal harvests, and quality gates with real-time enforcement
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📦</div>
+                <div class="feature-title">End-to-End Traceability</div>
+                <div class="feature-text">
+                    Complete supply chain visibility from farm to consumer with FHIR-style provenance bundles
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <div class="feature-title">Consumer Transparency</div>
+                <div class="feature-text">
+                    QR code scanning for instant access to harvest details, lab certificates, and sustainability proofs
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <div class="feature-title">Rapid Recall</div>
+                <div class="feature-text">
+                    Instant batch identification and recall notifications for swift quality control and risk management
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number" id="statCollections">--</div>
+                <div class="stat-label">Collections Tracked</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="statSpecies">8+</div>
+                <div class="stat-label">Herb Species</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Blockchain Verified</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Network Uptime</div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="/consumer">Consumer Portal</a>
+            <a href="/collector-app">Collector App</a>
+            <a href="/admin">Admin Dashboard</a>
+            <a href="/test-no-cdn">API Test</a>
+        </div>
+        <p>&copy; 2025 AyurChain. Blockchain-powered botanical traceability for Ayurvedic supply chains.</p>
+        <p style="margin-top: 10px; opacity: 0.8;">Built with Hyperledger Fabric • Node.js • Express • GPS Integration</p>
+    </footer>
+
+    <script>
+        // Load real-time stats
+        async function loadStats() {
+            try {
+                const response = await fetch('http://localhost:3000/api/collections');
+                const data = await response.json();
+                
+                if (data.success && data.data) {
+                    document.getElementById('statCollections').textContent = data.data.length;
+                    
+                    // Count unique species
+                    const species = new Set(data.data.map(item => item.species));
+                    document.getElementById('statSpecies').textContent = species.size + '+';
+                }
+            } catch (error) {
+                console.error('Failed to load stats:', error);
+                document.getElementById('statCollections').textContent = '3+';
+            }
+        }
+
+        // Load stats on page load
+        window.addEventListener('DOMContentLoaded', loadStats);
+
+        // Smooth scroll for scroll indicator
+        document.querySelector('.scroll-indicator')?.addEventListener('click', function() {
+            document.querySelector('.features').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
